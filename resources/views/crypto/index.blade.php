@@ -34,13 +34,18 @@
         <h3 class="mb-3">Market Analyzer</h3>
 
         <div class="d-flex gap-3 mb-3">
-            <a href="{{ route('crypto.fetch') }}" class="btn btn-primary">
+            <a href="{{ route('crypto.fetch') }}" 
+            id="fetch-btn"
+            class="btn btn-primary">
                 Fetch Live Prices
             </a>
 
-            <a href="{{ route('crypto.sort') }}" class="btn btn-outline-secondary">
+            <a href="{{ route('crypto.sort') }}" 
+            id="sort-btn"
+            class="btn btn-outline-secondary">
                 Sort by Price
             </a>
+
         </div>
 
         <form method="POST" action="{{ route('crypto.search') }}" class="row g-3">
@@ -60,7 +65,7 @@
             </div>
 
             <div class="col-md-2">
-                <button class="btn btn-success w-100">
+                <button id="search-btn" class="btn btn-success w-100">
                     Search
                 </button>
             </div>
@@ -68,7 +73,7 @@
     </div>
 
     @if(isset($coin))
-        <div class="card shadow-sm p-4 mb-4 border-success">
+        <div id="search-result" class="card shadow-sm p-4 mb-4 border-success">
             <h5 class="text-success">Search Result</h5>
             <h4>
                 {{ ucfirst($coin['coin']) }}

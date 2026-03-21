@@ -40,4 +40,31 @@ class CryptoFeatureTest extends TestCase
 
         $response->assertStatus(200);
     }
+
+    public function test_sort_route_returns_sorted_prices()
+    {
+        Http::fake([
+            '*' => Http::response([
+                'bitcoin' => ['usd' => 50000],
+                'ethereum' => ['usd' => 3000],
+                'solana' => ['usd' => 100],
+            ], 200),
+        ]);
+
+        $response = $this->get('/crypto/sort');
+
+        $response->assertStatus(200);
+        $response->assertSeeInOrder([
+            'Solana',
+            'Ethereum',
+            'Bitcoin',
+        ]);
+    }
+
+    public function test_search_requires_coin()
+    {
+        $response = $this->post('/crypto/search', []);
+
+        $response->assertStatus(302);
+    }
 }
